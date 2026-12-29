@@ -1,16 +1,17 @@
 import React from "react";
-import './styles.css';
-import {BsWhatsapp} from "react-icons/bs";
+import "./styles.css";
+import { BsWhatsapp } from "react-icons/bs";
 
-const Wahtsapp =()=>{
-    return(<>
-    <button className="whatsapp-container">
-        <a target="blank_" href="https://walink.co/303348">
-             <BsWhatsapp style={{width:"100%", height:"100%"}}/>
-        </a>
-       
-    </button>
-    </>)
-}
+const Whatsapp = () => (
+  <a
+    className="whatsapp-container"
+    href="https://walink.co/303348"
+    target="_blank"
+    rel="noopener noreferrer"
+    aria-label="Escribinos por WhatsApp"
+  >
+    <BsWhatsapp size="100%" aria-hidden="true" />
+  </a>
+);
 
-export default Wahtsapp;
+export default Whatsapp;

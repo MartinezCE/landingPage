@@ -1,14 +1,7 @@
-import React, { useState } from "react";
+import React from "react";
 import "./styles.css";
 
 const GridTemplate = () => {
-  const [open, setOpen] = useState(false);
-  const [key, setKey] = useState("");
-  const handleClick = (key) => {
-    setKey(key);
-    setOpen(!open);
-  };
-
   return (
     <div id="entrenamientos" className="grid-container">
 
@@ -18,7 +11,7 @@ const GridTemplate = () => {
         data-aos="fade-right"
       >
         <div className="capa-superior-grid" />
-        <h2>Perzonalizado</h2>
+        <h2>Personalizado</h2>
         <div className="grid-container-text">
           <p className="text-center p-2 sm:text-lg m-2">
             Un programa diseñado específicamente para vos, teniendo en cuenta
@@ -41,7 +34,6 @@ const GridTemplate = () => {
       id="Grupal"
         className="item2 grayscale hover:grayscale-0 "
         data-aos="fade-right"
-        onClick={() => handleClick(`Grupal`)}
       >
         <div className="capa-superior-grid" />
         <h2>Grupal</h2>
@@ -66,23 +58,23 @@ const GridTemplate = () => {
         data-aos="fade-left"
       >
         <div className="capa-superior-grid" />
-        <h2>Sobre mi</h2>
+        <h2>Sobre mí</h2>
         <div className="grid-container-text ">
           <p className="text-center p-2 sm:text-lg m-2">
             Soy Juan Manuel Della Salla, Profesor de Educación Física, egresado
-            en el I.S.C.J . <br />
+            en el I.S.C.J. <br />
             Preparador Físico y Entrenador Personal. <br />
             Me dedico a realizar rutinas diseñadas específicamente a las
             necesidades individuales de cada alumno ofreciendo una amplia
             variedad de herramientas, acompañándote en el proceso para que
-            logres tu mejor versión.l en el entrenamiento de cuerpo completo y
+            logres tu mejor versión en el entrenamiento de cuerpo completo y
             la construcción de fuerza.
           </p>
-          <h2>¿Por que elegirnos?</h2>
+          <h2>¿Por qué elegirnos?</h2>
           <p className="text-center p-2 sm:text-lg m-2">
             Entorno amigable y motivador que te ayudará a mantener el compromiso
             y la dedicación. Flexibilidad de horarios para adaptarse a tu agenda
-            ocupada.Resultados probados y testimonios de clientes satisfechos
+            ocupada. Resultados probados y testimonios de clientes satisfechos
             que han alcanzado sus metas con nuestro programa de entrenamiento.
           </p>
         </div>
@@ -107,8 +99,8 @@ const GridTemplate = () => {
             Utilizamos diversas técnicas y movimientos aplicables a la vida
             diaria que se pueden adaptar a cualquier persona, independientemente
             de su edad, sexo, capacidades o experiencia previa. Nuestro
-            compromiso es trabaja en niveles de intensidad que se adapten a cada
-            individuo, adaptando cargas; tiempo y volumen acorde del objetivo
+            compromiso es trabajar en niveles de intensidad que se adapten a cada
+            individuo, adaptando cargas, tiempo y volumen acorde al objetivo
             personal.
           </p>
         </div>
@@ -128,7 +120,7 @@ const GridTemplate = () => {
             Con esta modalidad de trabajo se incrementa el gasto calórico,
             aumenta la capacidad cardiovascular, mejora la fuerza, la potencia y
             la flexibilidad en busca de cumplir tus objetivos. <br />
-            Los mismos se adaptan acorde al nivel; inicialy avanzado de forma
+            Los mismos se adaptan acorde al nivel; inicial y avanzado de forma
             progresiva garantizando tu evolución.
           </p>
         </div>

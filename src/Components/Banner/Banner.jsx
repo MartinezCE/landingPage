@@ -7,7 +7,7 @@ const Banner = ()=>{
     return (
         <div id="inicio" className="conteiner">
         <div className="capa-superior"/>
-        <p className="banner_text ">¡Descubre tu potencial y alcanza tus metas con nuestros entrenamientos personalizado y grupal!</p>
+        <p className="banner_text">¡Descubre tu potencial y alcanza tus metas con nuestros entrenamientos personalizados y grupales!</p>
         </div>
     )
 }

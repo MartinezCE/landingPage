@@ -8,8 +8,8 @@ const Nav = () => {
       <section>
         <a href="#inicio">
           <img
-            src="../../img/logoNombre.jpg"
-            alt="Logo de entrenamientos nano"
+            src="/img/logoNombre.jpg"
+            alt="Logo de Entrenamientos Nano"
             width={220}
           />
         </a>
@@ -25,7 +25,7 @@ const Nav = () => {
         />
       </button> */}
       <section>
-        <ul className="hidden sm:block sm:flex sm:flex-row">
+        <ul className="hidden sm:flex sm:flex-row">
         <li>
           <a className="" href="#entrenamientos">
             Entrenamientos
@@ -35,7 +35,7 @@ const Nav = () => {
           <a href="">Programas</a>
         </li> */}
         <li>
-          <a href="#about">Sobre mi</a>
+          <a href="#about">Sobre mí</a>
         </li>
         <li>
           <a href="#Contact">Contactame</a>

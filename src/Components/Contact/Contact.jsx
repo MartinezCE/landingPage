@@ -2,72 +2,86 @@ import React, { useState } from "react";
 import "./styles.css";
 import Swal from "sweetalert2";
 
+const ENDPOINT = "https://formsubmit.co/ajax/nano-kapo@hotmail.com";
+const WHATSAPP_URL = "https://walink.co/303348";
+const INSTAGRAM_URL =
+  "https://instagram.com/entrenamientosnano?igshid=MzRlODBiNWFlZA==";
+
+const EMPTY_FORM = {
+  name: "",
+  email: "",
+  tipoConsulta: "",
+  message: "",
+  _honey: "",
+};
+
 const Contact = () => {
-  const [name, setName] = useState("");
-  const [email, setEmail] = useState("");
-  const [message, setMessage] = useState("");
-  const [tipoConsulta, setTipoConsulta] = useState("");
+  const [form, setForm] = useState(EMPTY_FORM);
   const [isLoading, setIsLoading] = useState(false);
 
+  const handleChange = ({ target }) =>
+    setForm((current) => ({ ...current, [target.name]: target.value }));
 
   const handleSubmit = async (event) => {
-    setIsLoading(true);
     event.preventDefault();
 
-    try {
-      if (name != " " && email != " " && message != "" && tipoConsulta != "") {
-        const response = await fetch(
-          "https://formsubmit.co/ajax/nano-kapo@hotmail.com",
-          {
-            method: "POST",
-            headers: {
-              "Content-Type": "application/json",
-              Accept: "application/json",
-            },
-            body: JSON.stringify({
-              name: name,
-              email: email,
-              tipoConsulta: tipoConsulta,
-              message: message,
-            }),
-          }
-        );
+    // Campo trampa: las personas no lo ven, los bots lo completan.
+    if (form._honey) return;
 
-        if (response.ok) {
-          Swal.fire({
-            icon: "success",
-            title: "Mensaje enviado",
-            text: "El mensaje fue enviado con exito.",
-            showConfirmButton: false,
-            timer: 3000,
-            timerProgressBar: true,
-            willClose: () => {
-              setName(" ");
-              setEmail(" ");
-              setTipoConsulta(" ");
-              setMessage(" ");
-              setIsLoading(false);
-        } 
-          });
-        } else {
-          throw new Error("Error submitting form data.");
-        }
-      } else {
-        Swal.fire({
-          icon: "warning",
-          title: "Warning",
-          showConfirmButton: false,
-          timer: 3000,
-          timerProgressBar: true,
-          text: "Please fill out all required fields",
-        });
+    const data = {
+      name: form.name.trim(),
+      email: form.email.trim(),
+      tipoConsulta: form.tipoConsulta,
+      message: form.message.trim(),
+    };
+
+    if (Object.values(data).some((value) => !value)) {
+      Swal.fire({
+        icon: "warning",
+        title: "Faltan datos",
+        text: "Completá todos los campos antes de enviar.",
+        showConfirmButton: false,
+        timer: 3000,
+        timerProgressBar: true,
+      });
+      return;
+    }
+
+    setIsLoading(true);
+    try {
+      const response = await fetch(ENDPOINT, {
+        method: "POST",
+        headers: {
+          "Content-Type": "application/json",
+          Accept: "application/json",
+        },
+        body: JSON.stringify(data),
+      });
+      const result = await response.json();
+
+      // FormSubmit puede responder 200 con success: "false".
+      if (!response.ok || String(result.success) === "false") {
+        throw new Error(result.message || "Error al enviar el formulario");
       }
+
+      setForm(EMPTY_FORM);
+      Swal.fire({
+        icon: "success",
+        title: "Mensaje enviado",
+        text: "El mensaje fue enviado con éxito.",
+        showConfirmButton: false,
+        timer: 3000,
+        timerProgressBar: true,
+      });
     } catch (error) {
       Swal.fire({
         icon: "error",
-        title: "Error",
-        text: "Un error ocurrio cuando se enviaba el formulario. Por favor conscatarse con eze.cmartinez@gmail.com",
+        title: "No pudimos enviar el mensaje",
+        text: "Probá de nuevo en unos minutos o escribinos por WhatsApp.",
+        footer: `<a href="${WHATSAPP_URL}" target="_blank" rel="noopener noreferrer">Abrir WhatsApp</a>`,
       });
+    } finally {
+      setIsLoading(false);
     }
   };
 
@@ -79,95 +93,106 @@ const Contact = () => {
       </p>
 
       <div className="card-contact flex flex-row justify-center">
-        <form
-          className="flex flex-col w-2/4 p-12"
-          onSubmit={handleSubmit}
-        >
-          <section className="flex flex-col items-start  mb-4">
+        <form className="flex flex-col w-2/4 p-12" onSubmit={handleSubmit}>
+          <section className="flex flex-col items-start mb-4">
             <label htmlFor="name">Nombre:</label>
             <input
+              id="name"
               type="text"
               name="name"
-              value={name}
-              onChange={(e) => setName(e.target.value)}
-              required
-            />
-          </section>
-
-          <section className="flex flex-col items-start   mb-4">
-            <label htmlFor="email">Email:</label>
-            <input
-              className="border-b border-gray-500 outline-none focus:border-black"
-              type="email"
-              name="email"
-              value={email}
-              placeholder="tumail@gmail.com"
-              onChange={(e) => setEmail(e.target.value)}
+              autoComplete="name"
+              value={form.name}
+              onChange={handleChange}
               required
             />
           </section>
 
           <section className="flex flex-col items-start mb-4">
-            <label htmlFor="tipo">Tipo de entrenamiento:</label>
+            <label htmlFor="email">Email:</label>
+            <input
+              id="email"
+              className="border-b border-gray-500 outline-none focus:border-black"
+              type="email"
+              name="email"
+              autoComplete="email"
+              value={form.email}
+              placeholder="tumail@gmail.com"
+              onChange={handleChange}
+              required
+            />
+          </section>
+
+          <section className="flex flex-col items-start mb-4">
+            <label htmlFor="tipoConsulta">Tipo de entrenamiento:</label>
             <select
+              id="tipoConsulta"
               name="tipoConsulta"
-              value={tipoConsulta}
-              onChange={(e) => setTipoConsulta(e.target.value)}
+              value={form.tipoConsulta}
+              onChange={handleChange}
               required
             >
-              <option value=" ">Seleccione un tipo de entrenamiento</option>
-              <option value="gurpal">Gurpal</option>
+              <option value="">Seleccione un tipo de entrenamiento</option>
+              <option value="grupal">Grupal</option>
               <option value="personalizado">Personalizado</option>
             </select>
           </section>
 
           <section className="flex flex-col items-start mb-4">
-            <label htmlFor="mensaje">Mensaje:</label>
+            <label htmlFor="message">Mensaje:</label>
             <textarea
+              id="message"
               name="message"
-              value={message}
-              onChange={(e) => setMessage(e.target.value)}
+              value={form.message}
+              onChange={handleChange}
               rows={2}
               required
-              placeholder="Me gustaria saber tarifas y horarios ..."
+              placeholder="Me gustaría saber tarifas y horarios ..."
             ></textarea>
           </section>
-          <input type="hidden" name="_captcha" value="false" />
+
+          <input
+            type="text"
+            name="_honey"
+            value={form._honey}
+            onChange={handleChange}
+            className="hidden"
+            tabIndex={-1}
+            autoComplete="off"
+            aria-hidden="true"
+          />
           <button
-            className="hover:text-lime-400 hover:border-lime-400"
+            className="hover:text-lime-400 hover:border-lime-400 disabled:opacity-50"
             type="submit"
-            value="Enviar"
+            disabled={isLoading}
           >
             {isLoading ? "Enviando..." : "Enviar"}
           </button>
         </form>
-        <div
-          className="bg-sky-950 w-2/4 p-12 text"
-        >
-          <h2>contacto </h2>
+        <div className="bg-sky-950 w-2/4 p-12 text">
+          <h2>Contacto</h2>
           <p className="text-lg mt-6">
-            Podes contactarme fácilmente a través de
+            Podés contactarme fácilmente a través de{" "}
             <a
               className="hover:text-teal-500"
-              href="https://instagram.com/entrenamientosnano?igshid=MzRlODBiNWFlZA=="
-              target="blank_"
+              href={INSTAGRAM_URL}
+              target="_blank"
+              rel="noopener noreferrer"
             >
-              {" "}
               Instagram (@entrenamientosNano)
             </a>{" "}
             o{" "}
             <a
               className="hover:text-teal-500"
-              href="https://walink.co/303348"
-              target="blank_"
+              href={WHATSAPP_URL}
+              target="_blank"
+              rel="noopener noreferrer"
             >
-              {" "}
               WhatsApp
-            </a>{" "}
-            . <br></br>
-            También podes utilizar el formulario adjunto para enviarme un
-            mensaje directamente. <br></br>¡Espero saber que queres empezar tu
-            cambio fisico hoy!
+            </a>
+            . <br />
+            También podés utilizar el formulario adjunto para enviarme un
+            mensaje directamente. <br />
+            ¡Espero saber que querés empezar tu cambio físico hoy!
           </p>
         </div>
       </div>

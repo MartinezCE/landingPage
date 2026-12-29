@@ -6,9 +6,9 @@
   grid-template-columns: 1fr 1fr 1fr;
   grid-gap: 0px;
   grid-template-areas:
-    "header header header header"
-    "sidebar test main main"
-    "footer footer main main";
+    "header header header"
+    "sidebar test main"
+    "footer footer main";
 }
 .grid-container-text {
   display: none;

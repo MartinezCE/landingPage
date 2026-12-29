@@ -12,4 +12,12 @@
     font-size: 38px;
     text-align: center;
   }
+  /* El nav fijo no tapa el destino de los anclajes. */
+  [id] {
+    scroll-margin-top: 80px;
+  }
+  :focus-visible {
+    outline: 2px solid #a3e635;
+    outline-offset: -2px;
+  }
 }

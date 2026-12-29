@@ -1,3 +1,4 @@
+import { track } from "../../analytics";
 import { useState } from "react";
 import { showAlert } from "./alerts";
 import { sendContactMessage } from "./contactService";
@@ -37,6 +38,7 @@ export default function useContactForm() {
     setIsLoading(true);
     try {
       await sendContactMessage(data);
+      track("contacto_enviado", { tipo: data.tipoConsulta });
       setForm(EMPTY_FORM);
       showAlert("success");
     } catch (error) {

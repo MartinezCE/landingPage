@@ -31,9 +31,22 @@
 .service-tile__text {
   display: none;
 }
-.service-tile:hover .service-tile__text {
+.service-tile:hover .service-tile__text,
+.service-tile:focus .service-tile__text,
+.service-tile:focus-within .service-tile__text {
   display: block;
   z-index: 2;
+  min-height: 0;
+  overflow-y: auto;
+}
+.service-tile:focus,
+.service-tile:focus-within {
+  filter: none;
+}
+.service-tile__more {
+  z-index: 2;
+  margin-top: 0.5rem;
+  margin-bottom: 0.5rem;
 }
 
 @media (max-width: 768px) {

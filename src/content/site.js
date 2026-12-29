@@ -15,6 +15,7 @@ export const links = {
 export const hero = {
   title:
     "¡Descubre tu potencial y alcanza tus metas con nuestros entrenamientos personalizados y grupales!",
+  cta: { label: "Quiero empezar", href: "#Contact" },
 };
 
 export const mainNav = [

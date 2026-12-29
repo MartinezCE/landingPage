@@ -40,3 +40,7 @@ Los tests simulan el envío: no mandan mails.
 Las URLs salen de `src/content/pages.js` y `services.js`. Después del build, `scripts/prerender.mjs` genera un HTML por página, `404.html`, `sitemap.xml` y `robots.txt`.
 
 El dominio se toma de `SITE_URL` (por ejemplo `SITE_URL=midominio.com`) y, si no está, de la variable de Vercel `VERCEL_PROJECT_PRODUCTION_URL`.
+
+## Medición
+
+`src/analytics.js` carga Vercel Web Analytics y Speed Insights (hay que activarlos en el panel del proyecto). Los eventos `contacto_enviado` y `whatsapp_click` son eventos personalizados, que Vercel solo registra en planes pagos.

@@ -83,7 +83,6 @@ export const services = [
     sizes: "(max-width: 768px) 150vh, 33vw",
     area: "test",
     reveal: "flip-up",
-    scrollable: true,
     paragraphs: [
       "Entrenamientos que involucran el cuerpo en su totalidad, activando una gran cantidad de músculos en simultáneo; a diferencia de un gimnasio convencional, es un entrenamiento muy dinámico y fluido.",
       "Con esta modalidad de trabajo se incrementa el gasto calórico, aumenta la capacidad cardiovascular, mejora la fuerza, la potencia y la flexibilidad en busca de cumplir tus objetivos.\nLos mismos se adaptan acorde al nivel; inicial y avanzado de forma progresiva garantizando tu evolución.",

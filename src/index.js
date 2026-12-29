@@ -1,5 +1,6 @@
 import React from "react";
 import ReactDOM from "react-dom/client";
+import { startAnalytics } from "./analytics";
 import App from "./App";
 
 const container = document.getElementById("root");
@@ -16,3 +17,4 @@ if (container.dataset.path === path) {
 } else {
   ReactDOM.createRoot(container).render(app);
 }
+startAnalytics();

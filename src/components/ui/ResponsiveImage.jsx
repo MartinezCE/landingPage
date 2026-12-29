@@ -1,6 +1,5 @@
 import React from "react";
 import images from "../../content/images.json";
-import "./styles.css";
 
 const srcSet = (name, format) =>
   images[name].widths

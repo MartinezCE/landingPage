@@ -2,7 +2,7 @@ import React from "react";
 import { render, screen, waitFor } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
 import Swal from "sweetalert2";
-import Contact from "./Contact";
+import ContactForm from "./ContactForm";
 
 jest.mock("sweetalert2", () => ({
   __esModule: true,
@@ -26,7 +26,7 @@ const respond = (body, ok = true) =>
 
 test("envía los datos y limpia el formulario", async () => {
   respond({ success: "true" });
-  render(<Contact />);
+  render(<ContactForm />);
   fillForm();
   submit();
 
@@ -42,7 +42,7 @@ test("envía los datos y limpia el formulario", async () => {
 
 test("ante un error avisa, conserva los datos y reactiva el botón", async () => {
   respond({ success: "false" });
-  render(<Contact />);
+  render(<ContactForm />);
   fillForm();
   submit();
 
@@ -53,7 +53,7 @@ test("ante un error avisa, conserva los datos y reactiva el botón", async () =>
 
 test("no envía campos con solo espacios", async () => {
   respond({ success: "true" });
-  render(<Contact />);
+  render(<ContactForm />);
   fillForm("   ");
   submit();
 
@@ -63,7 +63,7 @@ test("no envía campos con solo espacios", async () => {
 
 test("no envía si un bot completa el campo trampa", () => {
   respond({ success: "true" });
-  const { container } = render(<Contact />);
+  const { container } = render(<ContactForm />);
   fillForm();
   // El campo está oculto, por eso se busca por nombre.
   // eslint-disable-next-line testing-library/no-container, testing-library/no-node-access

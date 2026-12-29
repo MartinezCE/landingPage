@@ -2,20 +2,14 @@
 @tailwind components;
 @tailwind utilities;
 
-body {
-  background-color: black;
-  color:white;
+@layer base {
+  body {
+    background-color: black;
+    color: white;
+  }
+  h2 {
+    z-index: 1;
+    font-size: 38px;
+    text-align: center;
+  }
 }
-
-h2 {
-  z-index: 1;
-  color: white;
-  font-size: 38px;
-  text-align: center;
-}
-
-p {
-  color: white;
-  font-size: 1em;
-}
-

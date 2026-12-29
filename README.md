@@ -1,72 +1,36 @@
-# Getting Started with Create React App
+# Entrenamientos Nano
 
-This project was bootstrapped with [Create React App](https://github.com/facebook/create-react-app).
+Web de Entrenamientos Nano. React 18, Create React App y Tailwind 3; se publica en Vercel.
 
-## Available Scripts
+## Comandos
 
-In the project directory, you can run:
+| Comando | Qué hace |
+|---|---|
+| `npm ci` | Instala dependencias (Node 24) |
+| `npm start` | Desarrollo en http://localhost:3000 |
+| `npm test -- --watchAll=false` | Tests |
+| `npm run build` | Build de producción en `build/` |
+| `npm run images` | Regenera las imágenes optimizadas |
 
-### `npm start`
+## Estructura
 
-Runs the app in the development mode.\
-Open [http://localhost:3000](http://localhost:3000) to view it in your browser.
+```
+src/
+  content/     textos, links y servicios (empezar por acá)
+  components/  ui/ (piezas reutilizables) y layout/ (nav, footer, WhatsApp)
+  features/    contact/ (formulario, estado y envío)
+  sections/    bloques de página (hero, grilla, contacto)
+  pages/       páginas
+```
 
-The page will reload when you make changes.\
-You may also see any lint errors in the console.
+## Tareas frecuentes
 
-### `npm test`
+- **Cambiar un texto o link:** `src/content/site.js` o `src/content/services.js`.
+- **Cambiar o sumar una foto:** dejar el original en `assets/images/`, correr `npm run images` y commitear `public/img/optimized` y `src/content/images.json`.
+- **Sumar un servicio:** agregarlo en `src/content/services.js`. La grilla tiene áreas fijas: un bloque nuevo también necesita su área en `src/sections/ServicesGrid/services-grid.css`.
 
-Launches the test runner in the interactive watch mode.\
-See the section about [running tests](https://facebook.github.io/create-react-app/docs/running-tests) for more information.
+## Formulario
 
-### `npm run build`
+Se envía con FormSubmit desde `src/features/contact/contactService.js`. La variable `REACT_APP_FORM_ENDPOINT` cambia el destino (conviene usar el alias aleatorio de FormSubmit para no exponer el email).
 
-Builds the app for production to the `build` folder.\
-It correctly bundles React in production mode and optimizes the build for the best performance.
-
-The build is minified and the filenames include the hashes.\
-Your app is ready to be deployed!
-
-See the section about [deployment](https://facebook.github.io/create-react-app/docs/deployment) for more information.
-
-### `npm run eject`
-
-**Note: this is a one-way operation. Once you `eject`, you can't go back!**
-
-If you aren't satisfied with the build tool and configuration choices, you can `eject` at any time. This command will remove the single build dependency from your project.
-
-Instead, it will copy all the configuration files and the transitive dependencies (webpack, Babel, ESLint, etc) right into your project so you have full control over them. All of the commands except `eject` will still work, but they will point to the copied scripts so you can tweak them. At this point you're on your own.
-
-You don't have to ever use `eject`. The curated feature set is suitable for small and middle deployments, and you shouldn't feel obligated to use this feature. However we understand that this tool wouldn't be useful if you couldn't customize it when you are ready for it.
-
-## Learn More
-
-You can learn more in the [Create React App documentation](https://facebook.github.io/create-react-app/docs/getting-started).
-
-To learn React, check out the [React documentation](https://reactjs.org/).
-
-### Code Splitting
-
-This section has moved here: [https://facebook.github.io/create-react-app/docs/code-splitting](https://facebook.github.io/create-react-app/docs/code-splitting)
-
-### Analyzing the Bundle Size
-
-This section has moved here: [https://facebook.github.io/create-react-app/docs/analyzing-the-bundle-size](https://facebook.github.io/create-react-app/docs/analyzing-the-bundle-size)
-
-### Making a Progressive Web App
-
-This section has moved here: [https://facebook.github.io/create-react-app/docs/making-a-progressive-web-app](https://facebook.github.io/create-react-app/docs/making-a-progressive-web-app)
-
-### Advanced Configuration
-
-This section has moved here: [https://facebook.github.io/create-react-app/docs/advanced-configuration](https://facebook.github.io/create-react-app/docs/advanced-configuration)
-
-### Deployment
-
-This section has moved here: [https://facebook.github.io/create-react-app/docs/deployment](https://facebook.github.io/create-react-app/docs/deployment)
-
-### `npm run build` fails to minify
-
-This section has moved here: [https://facebook.github.io/create-react-app/docs/troubleshooting#npm-run-build-fails-to-minify](https://facebook.github.io/create-react-app/docs/troubleshooting#npm-run-build-fails-to-minify)
-# landinpage
-# landinpage
+Los tests simulan el envío: no mandan mails.

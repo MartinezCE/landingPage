@@ -1,6 +1,5 @@
 import React, { useState } from "react";
 import "./styles.css";
-import Swal from "sweetalert2";
 
 const ENDPOINT = "https://formsubmit.co/ajax/nano-kapo@hotmail.com";
 const WHATSAPP_URL = "https://walink.co/303348";
@@ -13,6 +12,12 @@ const EMPTY_FORM = {
   tipoConsulta: "",
   message: "",
   _honey: "",
+};
+
+// Se descarga recién cuando hace falta mostrar un aviso.
+const showAlert = async (options) => {
+  const { default: Swal } = await import("sweetalert2");
+  return Swal.fire(options);
 };
 
 const Contact = () => {
@@ -36,7 +41,7 @@ const Contact = () => {
     };
 
     if (Object.values(data).some((value) => !value)) {
-      Swal.fire({
+      showAlert({
         icon: "warning",
         title: "Faltan datos",
         text: "Completá todos los campos antes de enviar.",
@@ -65,7 +70,7 @@ const Contact = () => {
       }
 
       setForm(EMPTY_FORM);
-      Swal.fire({
+      showAlert({
         icon: "success",
         title: "Mensaje enviado",
         text: "El mensaje fue enviado con éxito.",
@@ -74,7 +79,7 @@ const Contact = () => {
         timerProgressBar: true,
       });
     } catch (error) {
-      Swal.fire({
+      showAlert({
         icon: "error",
         title: "No pudimos enviar el mensaje",
         text: "Probá de nuevo en unos minutos o escribinos por WhatsApp.",

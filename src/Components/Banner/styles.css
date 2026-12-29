@@ -2,12 +2,10 @@
   margin-top: 80px;
   width: 100%;
   height: 100vh;
-  background-image: url('../../../public//img/banner.webp');
-  background-size: cover;
-  background-repeat: no-repeat;
-  background-position: center;
+  position: relative;
 }
 .capa-superior {
+  position: relative;
   width: 100%;
   height: 100vh;
   background-color: rgba(0, 0, 0, 0.5); 
@@ -16,7 +14,8 @@
 
 .banner_text {
   position: absolute;
-  top: 50%;
+  /* 50% de la pantalla, descontando el margen del nav */
+  top: calc(50vh - 80px);
   left: 0%;
   padding: 10px;
   color: white;

@@ -1,0 +1,64 @@
+{
+  "banner": {
+    "widths": [
+      480,
+      960,
+      1600
+    ],
+    "width": 1600,
+    "height": 1067
+  },
+  "banner-portrait": {
+    "widths": [
+      480,
+      720
+    ],
+    "width": 720,
+    "height": 1280
+  },
+  "bodyg": {
+    "widths": [
+      480,
+      960,
+      1600
+    ],
+    "width": 1600,
+    "height": 900
+  },
+  "fuerza": {
+    "widths": [
+      480,
+      960,
+      1600
+    ],
+    "width": 1600,
+    "height": 1068
+  },
+  "fuerza2": {
+    "widths": [
+      480,
+      960,
+      1600
+    ],
+    "width": 1600,
+    "height": 1067
+  },
+  "grupal": {
+    "widths": [
+      480,
+      960,
+      1600
+    ],
+    "width": 1600,
+    "height": 1067
+  },
+  "nano": {
+    "widths": [
+      480,
+      960,
+      1600
+    ],
+    "width": 1600,
+    "height": 2844
+  }
+}

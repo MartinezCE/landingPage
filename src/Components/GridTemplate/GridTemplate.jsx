@@ -1,15 +1,20 @@
 import React from "react";
 import "./styles.css";
+import ResponsiveImage from "../ResponsiveImage/ResponsiveImage";
+import useReveal from "../../hooks/useReveal";
 
 const GridTemplate = () => {
+  const gridRef = useReveal();
+
   return (
-    <div id="entrenamientos" className="grid-container">
+    <div id="entrenamientos" className="grid-container" ref={gridRef}>
 
       <div
       id="Personalizado"
         className="item1 grayscale hover:grayscale-0  "
-        data-aos="fade-right"
+        data-reveal="fade-right"
       >
+        <ResponsiveImage name="fuerza2" sizes="(max-width: 768px) 150vh, 100vw" />
         <div className="capa-superior-grid" />
         <h2>Personalizado</h2>
         <div className="grid-container-text">
@@ -33,8 +38,9 @@ const GridTemplate = () => {
       <div
       id="Grupal"
         className="item2 grayscale hover:grayscale-0 "
-        data-aos="fade-right"
+        data-reveal="fade-right"
       >
+        <ResponsiveImage name="grupal" sizes="(max-width: 768px) 150vh, 33vw" />
         <div className="capa-superior-grid" />
         <h2>Grupal</h2>
         <div className="grid-container-text ">
@@ -55,8 +61,9 @@ const GridTemplate = () => {
       <div
         id="about"
         className="item3 grayscale hover:grayscale-0 "
-        data-aos="fade-left"
+        data-reveal="fade-left"
       >
+        <ResponsiveImage name="nano" sizes="(max-width: 768px) 100vw, 33vw" />
         <div className="capa-superior-grid" />
         <h2>Sobre mí</h2>
         <div className="grid-container-text ">
@@ -83,8 +90,9 @@ const GridTemplate = () => {
       <div
       id="StrengthTraining"
         className="item4 grayscale hover:grayscale-0"
-        data-aos="fade-up-right"
+        data-reveal="fade-up-right"
       >
+        <ResponsiveImage name="fuerza" sizes="(max-width: 768px) 150vh, 67vw" />
         <div className="capa-superior-grid" />
         <h2>Strength training</h2>
         <div className="grid-container-text">
@@ -106,7 +114,8 @@ const GridTemplate = () => {
         </div>
       </div>
 
-      <div id="FullBody" className="item5 grayscale hover:grayscale-0 " data-aos="flip-up">
+      <div id="FullBody" className="item5 grayscale hover:grayscale-0 " data-reveal="flip-up">
+        <ResponsiveImage name="bodyg" sizes="(max-width: 768px) 150vh, 33vw" />
         <div className="capa-superior-grid" />
         <h2>Full body</h2>
         <div className="grid-container-text fullbody sm:overflow-hidden overflow-scroll text-ellipsis">

@@ -4,7 +4,10 @@ import userEvent from "@testing-library/user-event";
 import Swal from "sweetalert2";
 import Contact from "./Contact";
 
-jest.mock("sweetalert2", () => ({ fire: jest.fn() }));
+jest.mock("sweetalert2", () => ({
+  __esModule: true,
+  default: { fire: jest.fn() },
+}));
 
 const fillForm = (name = "Ana") => {
   userEvent.type(screen.getByLabelText("Nombre:"), name);
@@ -48,14 +51,14 @@ test("ante un error avisa, conserva los datos y reactiva el botón", async () =>
   expect(screen.getByLabelText("Nombre:")).toHaveValue("Ana");
 });
 
-test("no envía campos con solo espacios", () => {
+test("no envía campos con solo espacios", async () => {
   respond({ success: "true" });
   render(<Contact />);
   fillForm("   ");
   submit();
 
+  await waitFor(() => expect(alertIcon()).toBe("warning"));
   expect(global.fetch).not.toHaveBeenCalled();
-  expect(alertIcon()).toBe("warning");
 });
 
 test("no envía si un bot completa el campo trampa", () => {

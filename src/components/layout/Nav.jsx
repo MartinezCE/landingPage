@@ -3,7 +3,7 @@ import { mainNav, site } from "../../content/site";
 
 const Nav = () => (
   <nav className="fixed top-0 z-[999] flex h-20 w-full flex-row flex-wrap items-center justify-center bg-black/50 sm:justify-around">
-    <a href="#inicio">
+    <a href="/">
       <img
         src={site.logo.src}
         alt={`Logo de ${site.name}`}

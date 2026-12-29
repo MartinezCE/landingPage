@@ -10,3 +10,17 @@ test("muestra todos los servicios de content/services", () => {
     expect(screen.getByRole("heading", { name: title })).toBeInTheDocument()
   );
 });
+
+test.each(services)("la página $path muestra su título", ({ path, pageTitle }) => {
+  render(<App path={path} />);
+
+  expect(screen.getByRole("heading", { level: 1 })).toHaveTextContent(pageTitle);
+});
+
+test("una URL desconocida muestra la página 404", () => {
+  render(<App path="/no-existe" />);
+
+  expect(screen.getByRole("heading", { level: 1 })).toHaveTextContent(
+    "Página no encontrada"
+  );
+});

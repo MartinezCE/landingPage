@@ -18,7 +18,7 @@ export const hero = {
 };
 
 export const mainNav = [
-  { label: "Entrenamientos", href: "#entrenamientos" },
-  { label: "Sobre mí", href: "#about" },
+  { label: "Entrenamientos", href: "/#entrenamientos" },
+  { label: "Sobre mí", href: "/sobre-mi" },
   { label: "Contactame", href: "#Contact" },
 ];

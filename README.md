@@ -34,3 +34,9 @@ src/
 Se envía con FormSubmit desde `src/features/contact/contactService.js`. La variable `REACT_APP_FORM_ENDPOINT` cambia el destino (conviene usar el alias aleatorio de FormSubmit para no exponer el email).
 
 Los tests simulan el envío: no mandan mails.
+
+## Páginas y SEO
+
+Las URLs salen de `src/content/pages.js` y `services.js`. Después del build, `scripts/prerender.mjs` genera un HTML por página, `404.html`, `sitemap.xml` y `robots.txt`.
+
+El dominio se toma de `SITE_URL` (por ejemplo `SITE_URL=midominio.com`) y, si no está, de la variable de Vercel `VERCEL_PROJECT_PRODUCTION_URL`.

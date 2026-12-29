@@ -7,7 +7,7 @@ import ExternalLink from "../ui/ExternalLink";
 const sections = [
   ...[...services]
     .sort((a, b) => a.footerOrder - b.footerOrder)
-    .map(({ id, title }) => ({ href: `#${id}`, label: title })),
+    .map(({ path, title }) => ({ href: path, label: title })),
   { href: "#Contact", label: "Contactame" },
 ];
 
@@ -28,7 +28,7 @@ const Footer = () => (
     </ul>
 
     <div className="m-12 flex flex-col items-center md:mx-auto md:my-0">
-      <a href="#inicio">
+      <a href="/">
         <img
           src={site.footerLogo.src}
           alt={`Logo de ${site.name}`}

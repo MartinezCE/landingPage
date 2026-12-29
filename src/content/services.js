@@ -1,9 +1,13 @@
 // Bloques de la grilla. El orden define el de pantalla en mobile y el footer.
 // footerOrder: posición en el footer.
+// path, pageTitle, description: página propia y sus metadatos.
 // area: posición en la grilla (ver sections/ServicesGrid/services-grid.css).
 export const services = [
   {
     id: "Personalizado",
+    path: "/entrenamiento-personalizado",
+    pageTitle: "Entrenamiento personalizado",
+    description: "Plan de entrenamiento diseñado para tus metas, tu nivel y tus lesiones, con seguimiento y ajustes regulares.",
     footerOrder: 1,
     title: "Personalizado",
     image: "fuerza2",
@@ -18,6 +22,9 @@ export const services = [
   },
   {
     id: "Grupal",
+    path: "/entrenamiento-grupal",
+    pageTitle: "Entrenamiento grupal",
+    description: "Entrená en grupo: motivación, dinámicas variadas y precios más accesibles sin resignar calidad ni atención.",
     footerOrder: 2,
     title: "Grupal",
     image: "grupal",
@@ -32,6 +39,9 @@ export const services = [
   },
   {
     id: "about",
+    path: "/sobre-mi",
+    pageTitle: "Juan Manuel Della Salla, profesor y preparador físico",
+    description: "Profesor de Educación Física, preparador físico y entrenador personal. Conocé cómo trabaja Entrenamientos Nano.",
     footerOrder: 5,
     title: "Sobre mí",
     image: "nano",
@@ -48,6 +58,9 @@ export const services = [
   },
   {
     id: "StrengthTraining",
+    path: "/fuerza",
+    pageTitle: "Strength training: fuerza y acondicionamiento",
+    description: "Entrenamiento de fuerza y acondicionamiento con ejercicios funcionales de alta intensidad, adaptado a cada persona.",
     footerOrder: 4,
     title: "Strength training",
     image: "fuerza",
@@ -61,6 +74,9 @@ export const services = [
   },
   {
     id: "FullBody",
+    path: "/full-body",
+    pageTitle: "Entrenamiento full body",
+    description: "Rutinas de cuerpo completo que mejoran fuerza, potencia, flexibilidad y capacidad cardiovascular, para todos los niveles.",
     footerOrder: 3,
     title: "Full body",
     image: "bodyg",

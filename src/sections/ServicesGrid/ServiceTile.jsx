@@ -5,7 +5,7 @@ const LEAD = "m-2 whitespace-pre-line p-2 text-center sm:text-lg";
 const BODY = "m-2 whitespace-pre-line text-center";
 
 const ServiceTile = ({ service }) => {
-  const { id, title, image, sizes, area, reveal, paragraphs, extra, scrollable } =
+  const { id, path, title, image, sizes, area, reveal, paragraphs, extra, scrollable } =
     service;
 
   return (
@@ -33,6 +33,9 @@ const ServiceTile = ({ service }) => {
             <p className={LEAD}>{extra.text}</p>
           </>
         )}
+        <a className="mx-auto block w-fit underline hover:text-lime-400" href={path}>
+          Ver más<span className="sr-only"> sobre {title}</span>
+        </a>
       </div>
     </div>
   );

@@ -14,7 +14,8 @@
     "build": "react-scripts build",
     "test": "react-scripts test",
     "eject": "react-scripts eject",
-    "images": "node scripts/optimize-images.mjs"
+    "images": "node scripts/optimize-images.mjs",
+    "postbuild": "node scripts/prerender.mjs"
   },
   "eslintConfig": {
     "extends": [
@@ -38,6 +39,7 @@
     "@testing-library/jest-dom": "^5.16.5",
     "@testing-library/react": "^13.4.0",
     "@testing-library/user-event": "^13.5.0",
+    "esbuild": "^0.24.2",
     "sharp": "^0.33.5",
     "tailwindcss": "^3.3.2"
   },
